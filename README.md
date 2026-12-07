@@ -10,11 +10,11 @@ including inferred types and subtypes of `BuildContext`.
 | `avoid_storing_build_contexts` | An instance field, static field, or top-level variable typed as `BuildContext`. |
 
 Read what you need from the context synchronously in the event handler. Pass
-the values you read to the async work, such as a `NavigatorState`, a
-`ScaffoldMessengerState`, localizations, or provider values. Those have a
-lifetime too, so check `navigator.mounted` or `messenger.mounted` before you
-use them after an `await`. The [example](example/example.md) shows a helper
-before and after the change. Keep Dart's
+the values you read, such as localizations or provider values, to the async
+work. If you capture a `NavigatorState` or `ScaffoldMessengerState`, check
+that state's `mounted` property before using it after an `await`. The
+[example](example/example.md) shows a helper before and after the change.
+Keep Dart's
 [`use_build_context_synchronously`](https://dart.dev/tools/linter-rules/use_build_context_synchronously)
 enabled to catch unsafe uses of `BuildContext` across `await`.
 

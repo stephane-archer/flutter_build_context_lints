@@ -38,9 +38,9 @@ onTap: () => editMealWithUndo(context, meal),
 
 `use_build_context_synchronously` accepts this code, because the context is
 checked before it's used after the `await`. But the context belongs to the row.
-If the row is replaced or removed while the sheet is open, `context.mounted` is
-false and the undo snack bar never appears, even though the scaffold messenger
-is still there.
+If the row unmounts before the save completes, `context.mounted` is `false`
+and the helper skips the Undo snack bar, even if the scaffold messenger is
+still mounted.
 
 `avoid_async_build_context_parameters` reports the `context` parameter.
 
@@ -79,9 +79,9 @@ onTap: () {
 },
 ```
 
-The undo snack bar can still appear if the row is replaced or removed while the
-sheet is open, as long as the messenger remains mounted and has a registered
-descendant `Scaffold` when the save completes.
+The Undo snack bar can still appear after the row unmounts if the messenger
+remains mounted and has a registered descendant `Scaffold` when the save
+completes.
 
 `Meal`, `EditMealSheet` and `saveMeal` stand for your app's own types and
 functions.
