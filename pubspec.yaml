@@ -2,7 +2,7 @@ name: build_context_lints
 description: >-
   Dart analyzer plugin that flags Flutter BuildContext parameters in async
   code and BuildContext declarations in fields and top-level variables.
-version: 0.1.0
+version: 0.1.1
 repository: https://github.com/stephane-archer/flutter_build_context_lints
 topics:
   - analyzer

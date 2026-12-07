@@ -11,7 +11,10 @@ including inferred types and subtypes of `BuildContext`.
 
 Read what you need from the context synchronously in the event handler. Pass
 the values you read to the async work, such as a `NavigatorState`, a
-`ScaffoldMessengerState`, localizations, or provider values. Keep Dart's
+`ScaffoldMessengerState`, localizations, or provider values. Those have a
+lifetime too, so check `navigator.mounted` or `messenger.mounted` before you
+use them after an `await`. The [example](example/example.md) shows a helper
+before and after the change. Keep Dart's
 [`use_build_context_synchronously`](https://dart.dev/tools/linter-rules/use_build_context_synchronously)
 enabled to catch unsafe uses of `BuildContext` across `await`.
 
@@ -35,12 +38,17 @@ The analyzer resolves the plugin from pub.dev. For a local checkout, replace
 resolved from the directory containing `analysis_options.yaml`.
 
 Restart the Dart Analysis Server in your IDE after changing the plugin
-configuration. Run `dart analyze` from the consuming project's root in CI.
-On Flutter 3.44.9 (Dart 3.12.2), the IDE and `dart analyze` report the plugin's
-diagnostics. `flutter analyze` can exit before the plugin reports its results.
+configuration. Your IDE and `dart analyze` report the plugin's diagnostics.
+Before Flutter 3.50, `flutter analyze` can exit before the plugin reports its
+results
+([flutter/flutter#187999](https://github.com/flutter/flutter/issues/187999)),
+so on those versions run `dart analyze` from the consuming project's root in
+CI.
 
 Use `// ignore: build_context_lints/<rule>` to suppress a diagnostic on the
-next line.
+next line, or `// ignore_for_file: build_context_lints/<rule>` for the whole
+file. The analyzer's `cannot-ignore` option can't prevent this for plugin rules
+([dart-lang/sdk#65192](https://github.com/dart-lang/sdk/issues/65192)).
 
 ## Develop
 
